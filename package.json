@@ -30,5 +30,27 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yyq-inhighschool/dsh-cache-prewarm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yyq-inhighschool/dsh-cache-prewarm/issues"
+  },
+  "homepage": "https://github.com/yyq-inhighschool/dsh-cache-prewarm#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "kv-cache",
+    "prefix-cache",
+    "cache-warming",
+    "llm"
+  ],
+  "author": "yyq-inhighschool",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
   }
 }

@@ -26,6 +26,28 @@ Host 拿该会话**上一次真实请求的形状**（system / tools / messages 
 
 **v0.1，2026-12-13 已在本机跑通**（客户端自动触发 3 次、2 次成功、1 次供应商报 Insufficient Balance）。设计、验收命令和首轮实测见另一个仓库的 [`PREWARM.md`](https://github.com/yyq-inhighschool/dsh-cache-optimizer/blob/master/PREWARM.md)。
 
+## 装
+
+bundle 形式，一个目录五个文件。装完**要重启宿主**才生效（插件在启动时装配）。
+
+```bash
+# 方式一（推荐）：GUI 里 Plugins → Add plugin → 选这个目录
+
+# 方式二：profile 里 link 装，改代码即时生效
+# 1) /root/projects/.dsh/profiles/web/package.json
+#    dependencies:  "@local/dsh-cache-prewarm": "link:/root/projects/lib/dsh-cache-prewarm"
+#    dsh.profile.bundles 里加一行 "@local/dsh-cache-prewarm"
+# 2) node_modules/@local/dsh-cache-prewarm -> ../../../../../lib/dsh-cache-prewarm 软链
+# 3) 重启宿主
+```
+
+## 怎么验
+
+- **客户端**：页面重新可见 / 输入框拿到焦点 / 第一次敲键盘 → 自动 POST 一次（60 秒内只发一次）。
+- **宿主账**：`/root/projects/.dsh/prewarm.jsonl`，每次一条 `{at, sessionId, ok, ms, chunks, messages}`。
+- **供应商账**：`/root/.dsh/minimal-router/usage.jsonl` 里 `outputTokens === 1` 那条就是它。
+- **状态**：`GET /api/local/dsh-cache-prewarm/warm` → `{warming, lastWarmAt, sessions:[{sessionId, ageMs}]}`（需要登录 cookie）。
+
 ## 配置
 
 cordis 行的 `config` 覆盖这些默认值：
