@@ -1,0 +1,3 @@
+- insert:
+    - id: cache-prewarm
+      name: '@local/dsh-cache-prewarm'
