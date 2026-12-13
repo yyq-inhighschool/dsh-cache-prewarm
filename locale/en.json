@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Prewarm the prefix cache",
+    "description": "While the user types, replays that session's last request with a one-token tail so an idle conversation is already hot when Send is pressed. Nothing enters the transcript.",
+    "detail": "docs/DETAIL.md"
+  }
+}

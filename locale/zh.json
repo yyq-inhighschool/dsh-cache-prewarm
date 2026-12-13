@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "打字时焐热前缀缓存",
+    "description": "输入框一聚焦、一开始敲键盘，就把该会话上一次请求原样重放一遍（尾巴一个 token、maxTokens=1），等按发送时前缀已经热了。不进对话记录。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
